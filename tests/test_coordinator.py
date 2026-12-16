@@ -18,7 +18,7 @@ from unittest.mock import AsyncMock, MagicMock
 
 import pytest
 
-_COMPONENT_DIR = Path(__file__).resolve().parents[1] / "custom_components" / "mytnb"
+_COMPONENT_DIR = Path(__file__).resolve().parents[1] / "custom_components" / "mytnb_energy"
 _PACKAGE = "mytnb_under_test"
 
 
@@ -573,10 +573,10 @@ async def test_daily_statistics_only_where_hourly_is_missing(with_mobile, coordi
         await with_mobile._async_insert_account_statistics(account, accounts, now)
 
     imported = _imported(with_mobile)
-    assert set(imported) == {"mytnb:usage_220000000002", "mytnb:cost_220000000002"}
+    assert set(imported) == {"mytnb_energy:usage_220000000002", "mytnb_energy:cost_220000000002"}
     # 16 November is today: incomplete, so left out.
-    assert [p.start.day for p in imported["mytnb:usage_220000000002"]] == [14, 15]
-    assert imported["mytnb:usage_220000000002"][0].start.tzinfo is coordinator_module.TIMEZONE
+    assert [p.start.day for p in imported["mytnb_energy:usage_220000000002"]] == [14, 15]
+    assert imported["mytnb_energy:usage_220000000002"][0].start.tzinfo is coordinator_module.TIMEZONE
 
 
 async def test_tou_accounts_get_peak_and_offpeak_statistics(with_mobile, coordinator_module, set_now):
@@ -587,12 +587,12 @@ async def test_tou_accounts_get_peak_and_offpeak_statistics(with_mobile, coordin
 
     imported = _imported(with_mobile)
     assert set(imported) == {
-        "mytnb:usage_peak_210000000001",
-        "mytnb:usage_offpeak_210000000001",
-        "mytnb:cost_peak_210000000001",
-        "mytnb:cost_offpeak_210000000001",
+        "mytnb_energy:usage_peak_210000000001",
+        "mytnb_energy:usage_offpeak_210000000001",
+        "mytnb_energy:cost_peak_210000000001",
+        "mytnb_energy:cost_offpeak_210000000001",
     }
-    assert [p.value for p in imported["mytnb:usage_peak_210000000001"]] == [4.0, 4.0]
+    assert [p.value for p in imported["mytnb_energy:usage_peak_210000000001"]] == [4.0, 4.0]
 
 
 def test_single_smart_account_has_hourly_without_account_number(with_mobile, coordinator_module):
@@ -808,11 +808,11 @@ async def test_statistics_get_portal_hours_and_only_old_days(
     await portal_down._async_update_data()
 
     calls = {c.args[0]: c.args for c in portal_down._async_merge_statistics.await_args_list}
-    _, _, _, start, portal, daily = calls["mytnb:usage_40000000000020022594"]
+    _, _, _, start, portal, daily = calls["mytnb_energy:usage_40000000000020022594"]
     assert start == _at(cm, 2026, 11, 11)
     assert portal == {_at(cm, 2026, 12, 9, h): 1.0 for h in range(11)}
     assert daily == {date(2026, 12, 7): 21.0}
-    assert calls["mytnb:cost_40000000000020022594"][5] == {date(2026, 12, 7): 5.68}
+    assert calls["mytnb_energy:cost_40000000000020022594"][5] == {date(2026, 12, 7): 5.68}
 
 
 async def test_meter_id_known_while_portal_down(portal_down):

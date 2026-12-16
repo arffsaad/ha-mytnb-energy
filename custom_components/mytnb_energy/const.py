@@ -2,7 +2,7 @@
 
 from datetime import timedelta
 
-DOMAIN = "mytnb"
+DOMAIN = "mytnb_energy"
 
 CONF_SMARTMETER_URL = "smartmeter_url"
 CONF_DEVICE_ID = "device_id"

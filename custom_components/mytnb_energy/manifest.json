@@ -1,12 +1,18 @@
 {
-  "domain": "mytnb",
-  "name": "Tenaga Nasional",
-  "codeowners": ["@feiming"],
+  "domain": "mytnb_energy",
+  "name": "myTNB Energy",
+  "codeowners": [
+    "@feiming"
+  ],
   "config_flow": true,
-  "dependencies": ["recorder"],
+  "dependencies": [
+    "recorder"
+  ],
   "documentation": "https://github.com/feiming/homeassistant-MyTNB",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/feiming/homeassistant-MyTNB/issues",
-  "requirements": ["pypdf>=4.0.0"],
+  "requirements": [
+    "pypdf>=4.0.0"
+  ],
   "version": "1.3.0"
 }

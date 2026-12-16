@@ -1,6 +1,6 @@
 """Shared fixtures for the MyTNB client tests.
 
-api.py is imported by path because custom_components/mytnb/__init__.py
+api.py is imported by path because custom_components/mytnb_energy/__init__.py
 pulls in Home Assistant, which isn't needed (or installed) for these tests.
 
 Instead of mocking the HTTP layer, tests run a small fake TNB portal on
@@ -18,7 +18,7 @@ import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
 
-_COMPONENT = Path(__file__).resolve().parents[1] / "custom_components" / "mytnb"
+_COMPONENT = Path(__file__).resolve().parents[1] / "custom_components" / "mytnb_energy"
 
 
 def _load(module: str):

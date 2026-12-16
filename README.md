@@ -1,3 +1,5 @@
+> **Fork note:** this is an automatically synced copy of [feiming/homeassistant-MyTNB](https://github.com/feiming/homeassistant-MyTNB), renamed to the `mytnb_energy` domain ("myTNB Energy") so it can be installed alongside other myTNB integrations. Report bugs upstream.
+
 # MyTNB for Home Assistant
 
 Custom integration for [Tenaga Nasional Berhad](https://www.mytnb.com.my/) smart meters.
