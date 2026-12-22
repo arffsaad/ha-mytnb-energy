@@ -1,4 +1,7 @@
 {
   "name": "myTNB Energy",
+  "country": [
+    "MY"
+  ],
   "render_readme": true
 }
